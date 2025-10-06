@@ -6,7 +6,7 @@ import { AccountType, ACCOUNT_NAMES } from '@/types/ledger';
 import { PieChart, colorPalettes } from './PieChart';
 
 export const SummaryView: React.FC = () => {
-  const { accounts, getAccountBalance } = useLedger();
+  const { accounts } = useLedger();
 
   const [startDate, setStartDate] = React.useState('');
   const [endDate, setEndDate] = React.useState('');
@@ -15,9 +15,9 @@ export const SummaryView: React.FC = () => {
   const accountTypes = Object.keys(ACCOUNT_NAMES) as AccountType[];
 
   // Filter entries by date
-  const filterEntriesByDate = (entries: any[]) => {
+  const filterEntriesByDate = (entries: Array<{ date: string; debit: number; credit: number }>) => {
     if (!startDate && !endDate) return entries;
-    return entries.filter((entry: any) => {
+    return entries.filter((entry) => {
       const entryDate = new Date(entry.date);
       const start = startDate ? new Date(startDate) : new Date('1970-01-01');
       const end = endDate ? new Date(endDate) : new Date('2099-12-31');
